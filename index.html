@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1e6bff;overflow:hidden;font-family:sans-serif;text-align:center;color:white}
+#stage{position:relative;width:100vw;height:100dvh}
+#man{position:absolute;bottom:22%;left:-30vw;font-size:clamp(60px,18vw,90px);animation:walk 3s forwards}
+@keyframes walk{to{left:38%}}
+#box{position:absolute;bottom:22%;left:48%;font-size:clamp(50px,15vw,70px);cursor:pointer;opacity:0;transform:scale(0);animation:drop .5s 3s forwards}
+@keyframes drop{to{opacity:1;transform:scale(1)}}
+#picBox{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);transition:.5s;background:white;padding:12px;border-radius:20px;width:88vw;max-width:340px}
+#picBox.show{display:block;transform:translate(-50%,-50%) scale(1)}
+#picBox img{width:100%;border-radius:15px;display:block;aspect-ratio:3/4;object-fit:cover}
+#picBox h2{color:#ff2e7e;margin:10px 0 0;font-size:22px}
+#tap{position:absolute;bottom:38%;width:100%;font-size:18px;display:none;font-weight:bold}
+#hint{position:absolute;bottom:15px;width:100%;font-size:16px;padding:0 20px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="man">🚶‍♂️💼</div>
+  <div id="box" onclick="openBox()">📦</div>
+  <div id="tap">👆 TAP THE BOX</div>
+  <div id="picBox">
+    <img src="pic.jpg.jpeg">
+    <h2>For My Bestie ❤️</h2>
+    <p style="color:#333;margin:5px">You are the best gift 🎁</p>
+  </div>
+  <div id="hint">Wait for him... he has a surprise for you</div>
+</div>
+<script>
+setTimeout(()=>{document.getElementById('tap').style.display='block'},3500);
+function openBox(){
+  document.getElementById('box').innerHTML='🎁';
+  document.getElementById('tap').style.display='none';
+  document.getElementById('hint').innerHTML='He brought YOU ❤️';
+  setTimeout(()=>{document.getElementById('picBox').classList.add('show')},400);
+}
+</script>
+</body>
+</html>
